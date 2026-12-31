@@ -16,12 +16,6 @@ const projects = (await getCollection('projects'))
 
 const featuredPost = posts.find((p) => p.data.featured) ?? posts[0];
 const recentPosts = posts.slice(0, 5);
-
-const statusTone: Record<'active' | 'wip' | 'archived', string> = {
-  active: 't-positive',
-  wip: 't-primary',
-  archived: '',
-};
 ---
 
 <BaseLayout>
@@ -51,8 +45,8 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
           <span class="live-dot" aria-hidden="true"></span>
         </div>
         <p class="body-medium muted now-copy">{SITE.now.description}</p>
-        <div class="chip-row">
-          {SITE.now.tags.map((tag) => <span class="m3-chip">{tag}</span>)}
+        <div class="chip-row now-tags">
+          {SITE.now.tags.map((tag) => <span class="m3-chip is-compact">{tag}</span>)}
         </div>
       </aside>
     </section>
@@ -74,48 +68,22 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
             return (
               <article class="m3-card project-card">
                 <div class="project-head">
-                  <ShapeAvatar shape={project.data.shape} size={46} tone={avatarTone}>
+                  <ShapeAvatar shape={project.data.shape} size={44} tone={avatarTone}>
                     <span class="m3-icon sm" aria-hidden="true">deployed_code</span>
                   </ShapeAvatar>
-                  <span class:list={['m3-badge', statusTone[project.data.status]]}>
-                    <span class="dot" aria-hidden="true"></span>
-                    {project.data.status}
-                  </span>
-                </div>
-
-                <div class="project-body">
-                  <h3 class="title-large card-heading">{project.data.title}</h3>
-                  <p class="body-medium muted project-summary">{project.data.summary}</p>
-                  <div class="chip-row project-tags">
-                    {resolveStackTags(project.data.stack).map((tech) =>
-                      tech.url ? (
-                        <a
-                          href={tech.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="m3-chip is-compact v-outlined m3-press stack-link"
-                        >
-                          <span>{tech.label}</span>
-                          <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
-                        </a>
-                      ) : (
-                        <span class="m3-chip is-compact v-outlined">{tech.label}</span>
-                      ),
-                    )}
-                  </div>
-                </div>
-
-                <div class="project-footer">
                   <div class="project-actions">
                     {project.data.repoUrl && (
                       <a
                         href={project.data.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="m3-btn v-surface m3-press project-link-btn"
+                        class="m3-iconbtn m3-press project-icon-btn"
+                        aria-label={`${project.data.title} on GitHub`}
+                        title="GitHub repository"
                       >
-                        <span>GitHub</span>
-                        <span class="m3-icon sm" aria-hidden="true">north_east</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                        </svg>
                       </a>
                     )}
                     {project.data.liveUrl && (
@@ -123,14 +91,75 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
                         href={project.data.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="m3-btn v-tonal m3-press project-link-btn"
+                        class="m3-btn m3-press project-live-btn"
                       >
+                        <span class="live-status-dot" aria-hidden="true"></span>
                         <span>Live</span>
-                        <span class="m3-icon sm" aria-hidden="true">north_east</span>
+                        <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
                       </a>
                     )}
                   </div>
                 </div>
+
+                <div class="project-body">
+                  <h3 class="title-large card-heading">{project.data.title}</h3>
+                  <p class="body-medium muted project-summary">{project.data.summary}</p>
+                </div>
+
+                {
+                  (() => {
+                    const allTags = resolveStackTags(project.data.stack);
+                    const visibleTags = allTags.slice(0, 3);
+                    const hiddenTags = allTags.slice(3);
+                    return (
+                      <div class="chip-row project-tags">
+                        {visibleTags.map((tech) =>
+                          tech.url ? (
+                            <a
+                              href={tech.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="m3-chip is-compact v-outlined m3-press stack-link"
+                            >
+                              <span>{tech.label}</span>
+                              <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
+                            </a>
+                          ) : (
+                            <span class="m3-chip is-compact v-outlined">{tech.label}</span>
+                          ),
+                        )}
+                        {hiddenTags.length > 0 && (
+                          <details class="tag-overflow">
+                            <summary
+                              class="m3-chip is-compact m3-press tag-more-btn"
+                              aria-label={`Show ${hiddenTags.length} more tags`}
+                            >
+                              +{hiddenTags.length}
+                            </summary>
+                            <div class="tag-popover" role="menu">
+                              {hiddenTags.map((tech) =>
+                                tech.url ? (
+                                  <a
+                                    href={tech.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    role="menuitem"
+                                    class="tag-popover-item m3-press"
+                                  >
+                                    <span>{tech.label}</span>
+                                    <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
+                                  </a>
+                                ) : (
+                                  <span class="tag-popover-item is-static">{tech.label}</span>
+                                ),
+                              )}
+                            </div>
+                          </details>
+                        )}
+                      </div>
+                    );
+                  })()
+                }
               </article>
             );
           })
@@ -226,6 +255,30 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
       </a>
     </section>
   </div>
+
+  <script is:inline>
+    (() => {
+      const popovers = Array.from(document.querySelectorAll('.tag-overflow'));
+      document.addEventListener('click', (e) => {
+        for (const el of popovers) {
+          if (el.open && !el.contains(e.target)) el.open = false;
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          for (const el of popovers) el.open = false;
+        }
+      });
+      for (const el of popovers) {
+        el.addEventListener('toggle', () => {
+          if (!el.open) return;
+          for (const other of popovers) {
+            if (other !== el) other.open = false;
+          }
+        });
+      }
+    })();
+  </script>
 </BaseLayout>
 
 <style>
@@ -342,7 +395,8 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
 
   .project-card {
     justify-content: flex-start;
-    min-height: 220px;
+    min-height: 196px;
+    overflow: visible;
   }
 
   .project-head {
@@ -363,17 +417,13 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
   }
 
   .project-tags {
-    margin-top: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-2);
     gap: 6px;
   }
 
-  .project-footer {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: var(--space-2);
-    margin-top: auto;
-    padding-top: var(--space-2);
+  .now-tags {
+    gap: 6px;
   }
 
   .project-actions {
@@ -382,10 +432,81 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
     gap: var(--space-2);
   }
 
-  .project-link-btn {
-    min-height: 36px;
-    padding: 0 var(--space-3);
+  .project-icon-btn {
+    width: 34px;
+    height: 34px;
+    background: var(--surface-container-high);
+    color: var(--on-surface-variant);
+  }
+
+  .project-icon-btn:hover {
+    color: var(--on-surface);
+  }
+
+  .project-live-btn {
+    min-height: 34px;
+    padding: 0 12px;
+    gap: 6px;
     font-size: 0.8125rem;
+    background: var(--positive-container);
+    color: var(--on-positive-container);
+  }
+
+  .live-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .tag-overflow {
+    position: relative;
+  }
+
+  .tag-more-btn {
+    list-style: none;
+  }
+
+  .tag-more-btn::-webkit-details-marker {
+    display: none;
+  }
+
+  .tag-overflow[open] .tag-more-btn {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+
+  .tag-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    inset-inline-start: 0;
+    z-index: 20;
+    min-width: 170px;
+    padding: 6px;
+    border-radius: var(--shape-lg);
+    background: var(--surface-container-high);
+    box-shadow: var(--elevation-3);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tag-popover-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 8px 12px;
+    border-radius: var(--shape-md);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--on-surface);
+    white-space: nowrap;
+  }
+
+  .tag-popover-item.is-static {
+    color: var(--on-surface-variant);
+    cursor: default;
   }
 
   /* Writing row */
