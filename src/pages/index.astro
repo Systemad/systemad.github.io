@@ -181,7 +181,7 @@ const recentPosts = posts.slice(0, 5);
             <div class="featured-meta">
               <div class="chip-row">
                 {featuredPost.data.tags.slice(0, 3).map((tag) => (
-                  <span class="m3-chip">{tag}</span>
+                  <span class="m3-chip is-compact">{tag}</span>
                 ))}
               </div>
               <span class="label-large read-more">
@@ -308,7 +308,7 @@ const recentPosts = posts.slice(0, 5);
   }
 
   .hero-card {
-    padding: var(--space-8);
+    padding: var(--space-6);
     justify-content: space-between;
     gap: var(--space-6);
   }
@@ -341,7 +341,7 @@ const recentPosts = posts.slice(0, 5);
   }
 
   .now-card {
-    padding: var(--space-8);
+    padding: var(--space-6);
     justify-content: space-between;
   }
 
@@ -375,10 +375,15 @@ const recentPosts = posts.slice(0, 5);
 
   /* Projects section */
   .section-block {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
     margin-top: var(--space-2);
+  }
+
+  .section-block:has(.tag-overflow[open]) {
+    z-index: 25;
   }
 
   .section-header {
@@ -397,6 +402,10 @@ const recentPosts = posts.slice(0, 5);
     justify-content: flex-start;
     min-height: 196px;
     overflow: visible;
+  }
+
+  .project-card:has(.tag-overflow[open]) {
+    z-index: 25;
   }
 
   .project-head {
@@ -478,10 +487,11 @@ const recentPosts = posts.slice(0, 5);
 
   .tag-popover {
     position: absolute;
-    top: calc(100% + 6px);
-    inset-inline-start: 0;
-    z-index: 20;
-    min-width: 170px;
+    bottom: calc(100% + 8px);
+    inset-inline-end: 0;
+    z-index: 30;
+    min-width: 176px;
+    max-width: calc(100vw - 48px);
     padding: 6px;
     border-radius: var(--shape-lg);
     background: var(--surface-container-high);
@@ -489,6 +499,13 @@ const recentPosts = posts.slice(0, 5);
     display: flex;
     flex-direction: column;
     gap: 2px;
+  }
+
+  @media (min-width: 640px) {
+    .tag-popover {
+      inset-inline-end: auto;
+      inset-inline-start: 0;
+    }
   }
 
   .tag-popover-item {
@@ -552,7 +569,7 @@ const recentPosts = posts.slice(0, 5);
 
   /* Highlight CTA */
   .highlight-cta {
-    padding: var(--space-8);
+    padding: var(--space-6);
     justify-content: space-between;
     min-height: 240px;
   }
