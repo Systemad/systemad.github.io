@@ -86,26 +86,26 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
                 <div class="project-body">
                   <h3 class="title-large card-heading">{project.data.title}</h3>
                   <p class="body-medium muted project-summary">{project.data.summary}</p>
+                  <div class="chip-row project-tags">
+                    {resolveStackTags(project.data.stack).map((tech) =>
+                      tech.url ? (
+                        <a
+                          href={tech.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="m3-chip is-compact v-outlined m3-press stack-link"
+                        >
+                          <span>{tech.label}</span>
+                          <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
+                        </a>
+                      ) : (
+                        <span class="m3-chip is-compact v-outlined">{tech.label}</span>
+                      ),
+                    )}
+                  </div>
                 </div>
 
                 <div class="project-footer">
-                  <div class="chip-row">
-                    {resolveStackTags(project.data.stack).map((tech) =>
-                        tech.url ? (
-                          <a
-                            href={tech.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="m3-chip v-outlined m3-press stack-link"
-                          >
-                            <span>{tech.label}</span>
-                            <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
-                          </a>
-                        ) : (
-                          <span class="m3-chip v-outlined">{tech.label}</span>
-                        ),
-                      )}
-                  </div>
                   <div class="project-actions">
                     {project.data.repoUrl && (
                       <a
@@ -341,8 +341,8 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
   }
 
   .project-card {
-    justify-content: space-between;
-    min-height: 210px;
+    justify-content: flex-start;
+    min-height: 220px;
   }
 
   .project-head {
@@ -362,13 +362,18 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
     margin: 0;
   }
 
+  .project-tags {
+    margin-top: var(--space-2);
+    gap: 6px;
+  }
+
   .project-footer {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    margin-top: var(--space-2);
+    justify-content: flex-start;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-2);
   }
 
   .project-actions {

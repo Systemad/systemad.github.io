@@ -15,13 +15,13 @@ const navItems = [
 ];
 ---
 
-<header class="site-header">
-  <div class="page-shell header-inner">
+<header class="floating-header-wrap">
+  <div class="floating-bar">
     <a href="/" class="brand m3-press" aria-label={`${SITE.name} home`}>
-      <ShapeAvatar shape="cookie9" size={38} tone="primary-container">
+      <ShapeAvatar shape="cookie9" size={36} tone="primary-container">
         <span class="brand-letter">D</span>
       </ShapeAvatar>
-      <span class="title-medium">{SITE.name}</span>
+      <span class="title-medium brand-name">{SITE.name}</span>
     </a>
 
     <nav class="desktop-nav" aria-label="Primary">
@@ -41,12 +41,12 @@ const navItems = [
       }
     </nav>
 
-    <div class="header-actions">
+    <div class="bar-actions">
       <a
         href={SITE.links.github}
         target="_blank"
         rel="noopener noreferrer"
-        class="m3-iconbtn m3-press"
+        class="m3-iconbtn bar-iconbtn m3-press"
         aria-label="GitHub profile"
         title="GitHub"
       >
@@ -57,7 +57,7 @@ const navItems = [
       <button
         type="button"
         id="theme-toggle"
-        class="m3-iconbtn v-tonal m3-press"
+        class="m3-iconbtn bar-iconbtn v-tonal m3-press"
         aria-label="Toggle color theme"
         title="Toggle light/dark theme"
       >
@@ -68,22 +68,20 @@ const navItems = [
   </div>
 </header>
 
-<nav class="mobile-bottom-nav" aria-label="Primary mobile">
+<nav class="mobile-floating-nav" aria-label="Primary mobile">
   {
     navItems.map((item) => {
       const active = item.match(currentPath);
       return (
         <a
           href={item.href}
-          class:list={['mobile-nav-item', active && 'is-active']}
+          class:list={['mobile-pill m3-press label-medium', active && 'is-active']}
           aria-current={active ? 'page' : undefined}
         >
-          <span class="mobile-nav-pill">
-            <span class:list={['m3-icon', active && 'is-filled']} aria-hidden="true">
-              {item.icon}
-            </span>
+          <span class:list={['m3-icon sm', active && 'is-filled']} aria-hidden="true">
+            {item.icon}
           </span>
-          <span class="label-medium">{item.label}</span>
+          <span>{item.label}</span>
         </a>
       );
     })
@@ -91,33 +89,50 @@ const navItems = [
 </nav>
 
 <style>
-  .site-header {
+  .floating-header-wrap {
     position: sticky;
-    top: 0;
+    top: var(--space-4);
     z-index: 30;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    padding-inline: var(--space-4);
+    margin-top: var(--space-4);
+    pointer-events: none;
   }
 
-  .header-inner {
+  .floating-bar {
+    pointer-events: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
-    height: 76px;
+    gap: var(--space-3);
+    width: 100%;
+    max-width: 1072px;
+    padding: 6px 8px;
+    border-radius: var(--shape-full);
+    background: var(--surface-container);
+    box-shadow: var(--elevation-3);
+  }
+
+  @media (min-width: 640px) {
+    .floating-bar {
+      width: auto;
+      gap: var(--space-4);
+      padding: 6px 8px 6px 8px;
+    }
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-3);
-    padding: 4px 12px 4px 4px;
+    gap: var(--space-2);
+    padding: 2px 12px 2px 2px;
     border-radius: var(--shape-full);
   }
 
   .brand-letter {
     font-family: var(--font-display);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     font-weight: 700;
   }
 
@@ -125,9 +140,6 @@ const navItems = [
     display: none;
     align-items: center;
     gap: var(--space-1);
-    padding: 4px;
-    border-radius: var(--shape-full);
-    background: var(--surface-container-low);
   }
 
   @media (min-width: 640px) {
@@ -155,10 +167,15 @@ const navItems = [
     color: var(--on-primary-container);
   }
 
-  .header-actions {
+  .bar-actions {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-1);
+  }
+
+  .bar-iconbtn {
+    width: 40px;
+    height: 40px;
   }
 
   :global([data-theme="dark"]) .theme-icon-moon {
@@ -168,48 +185,44 @@ const navItems = [
     display: none;
   }
 
-  /* M3E Compact Bottom Navigation Bar */
-  .mobile-bottom-nav {
+  /* M3E Floating Bottom Pill on compact viewports */
+  .mobile-floating-nav {
     position: fixed;
-    inset-inline: 0;
-    bottom: 0;
+    left: 50%;
+    bottom: var(--space-4);
+    transform: translateX(-50%);
     z-index: 40;
-    display: flex;
-    height: var(--nav-bar);
-    padding: 0 var(--space-2);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 6px;
+    border-radius: var(--shape-full);
     background: var(--surface-container);
+    box-shadow: var(--elevation-3);
   }
 
   @media (min-width: 640px) {
-    .mobile-bottom-nav {
+    .mobile-floating-nav {
       display: none;
     }
   }
 
-  .mobile-nav-item {
-    flex: 1 1 0;
-    display: flex;
-    flex-direction: column;
+  .mobile-pill {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 4px;
-    color: var(--on-surface-variant);
-  }
-
-  .mobile-nav-pill {
-    display: grid;
-    place-items: center;
-    width: var(--nav-indicator-w);
-    height: 32px;
+    gap: 6px;
+    height: 44px;
+    padding: 0 var(--space-4);
     border-radius: var(--shape-full);
-    transition: background-color var(--motion-effects-default);
+    color: var(--on-surface-variant);
+    white-space: nowrap;
   }
 
-  .mobile-nav-item.is-active {
-    color: var(--on-surface);
+  .mobile-pill:active {
+    border-radius: var(--shape-md);
   }
 
-  .mobile-nav-item.is-active .mobile-nav-pill {
+  .mobile-pill.is-active {
     background: var(--primary-container);
     color: var(--on-primary-container);
   }

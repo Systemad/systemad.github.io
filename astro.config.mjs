@@ -8,7 +8,7 @@ export default defineConfig({
     shikiConfig: {
       themes: {
         light: 'github-light',
-        dark: 'vitesse-dark',
+        dark: 'github-dark',
       },
       wrap: true,
     },
