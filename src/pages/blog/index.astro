@@ -1,0 +1,221 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { estimateReadingTime, formatDate } from '../../lib/format';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const allTags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sort();
+---
+
+<BaseLayout title="Blog" description="Articles, guides, and notes written in Markdown.">
+  <div class="page-shell blog-page">
+    <header class="page-intro m3-enter">
+      <h1 class="headline-large page-title">Blog</h1>
+      <p class="body-medium muted page-subtitle">
+        Notes, guides, and code snippets.
+      </p>
+    </header>
+
+    <section class="controls-bar m3-enter" style="animation-delay: 50ms;" aria-label="Filter posts">
+      <label class="m3-search">
+        <span class="m3-icon" aria-hidden="true">search</span>
+        <input
+          id="blog-search"
+          type="search"
+          placeholder="Search posts by title, summary, or tag..."
+          autocomplete="off"
+        />
+      </label>
+
+      {
+        allTags.length > 0 && (
+          <div class="tag-filter-row" role="group" aria-label="Filter by tag">
+            <button type="button" class="m3-chip m3-press is-selected" data-tag="all" aria-pressed="true">
+              All ({posts.length})
+            </button>
+            {allTags.map((tag) => (
+              <button type="button" class="m3-chip m3-press" data-tag={tag.toLowerCase()} aria-pressed="false">
+                {tag}
+              </button>
+            ))}
+          </div>
+        )
+      }
+    </section>
+
+    <section id="posts-list" class="posts-grid m3-enter" style="animation-delay: 100ms;">
+      {
+        posts.map((post) => (
+          <a
+            href={`/blog/${post.id}`}
+            class="m3-card is-interactive m3-press post-card"
+            data-title={post.data.title.toLowerCase()}
+            data-desc={post.data.description.toLowerCase()}
+            data-tags={post.data.tags.map((t) => t.toLowerCase()).join(',')}
+          >
+            <div class="post-meta-top">
+              <span class="data-small muted">{formatDate(post.data.pubDate)}</span>
+              <span class="data-small muted">{estimateReadingTime(post.body)}</span>
+            </div>
+            <h2 class="headline-small post-title">{post.data.title}</h2>
+            <p class="body-medium muted post-desc">{post.data.description}</p>
+            <div class="post-footer">
+              <div class="chip-row">
+                {post.data.tags.map((tag) => (
+                  <span class="m3-chip v-outlined">{tag}</span>
+                ))}
+              </div>
+              <span class="label-large read-cue">
+                Read <span class="m3-icon sm" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </section>
+
+    <div id="empty-state" class="m3-card empty-state" hidden>
+      <span class="m3-icon muted" aria-hidden="true">search_off</span>
+      <h2 class="title-large">No matching posts</h2>
+      <p class="body-medium muted">Try a different search term or clear the tag filter.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const searchInput = document.getElementById('blog-search');
+    const cards = Array.from(document.querySelectorAll('#posts-list .post-card'));
+    const tagButtons = Array.from(document.querySelectorAll('.tag-filter-row [data-tag]'));
+    const emptyState = document.getElementById('empty-state');
+    let activeTag = 'all';
+
+    function applyFilter() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let visible = 0;
+
+      for (const card of cards) {
+        const title = card.dataset.title || '';
+        const desc = card.dataset.desc || '';
+        const tags = (card.dataset.tags || '').split(',').filter(Boolean);
+        const matchesTag = activeTag === 'all' || tags.includes(activeTag);
+        const matchesQuery = !q || title.includes(q) || desc.includes(q) || tags.some((t) => t.includes(q));
+        const show = matchesTag && matchesQuery;
+        card.hidden = !show;
+        if (show) visible++;
+      }
+
+      if (emptyState) emptyState.hidden = visible > 0;
+    }
+
+    searchInput?.addEventListener('input', applyFilter);
+
+    for (const btn of tagButtons) {
+      btn.addEventListener('click', () => {
+        activeTag = btn.dataset.tag || 'all';
+        for (const b of tagButtons) {
+          const selected = b === btn;
+          b.classList.toggle('is-selected', selected);
+          b.setAttribute('aria-pressed', String(selected));
+        }
+        applyFilter();
+      });
+    }
+  })();
+</script>
+
+<style>
+  .blog-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .page-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+  }
+
+  .page-title,
+  .page-subtitle {
+    margin: 0;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .tag-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 760px) {
+    .posts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .post-card {
+    justify-content: space-between;
+  }
+
+  .post-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .post-title,
+  .post-desc {
+    margin: 0;
+  }
+
+  .post-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .read-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--primary);
+    flex: none;
+  }
+
+  .empty-state {
+    align-items: center;
+    text-align: center;
+    padding: var(--space-12) var(--space-6);
+  }
+
+  .empty-state h2,
+  .empty-state p {
+    margin: 0;
+  }
+</style>

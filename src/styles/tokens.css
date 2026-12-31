@@ -1,0 +1,204 @@
+/*
+ * Material 3 Expressive Design Tokens
+ * Based on dinoy-raj/material-3-expressive-skill (Expressive Kit)
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --surface: #fbf6ee;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f6efe6;
+  --surface-container: #f1e9df;
+  --surface-container-high: #ebe2d6;
+  --surface-container-highest: #e4dacd;
+  --on-surface: #1f1a16;
+  --on-surface-variant: #54463d;
+  --outline: #85736a;
+  --outline-variant: #d9c7bc;
+  --primary: #a8330f;
+  --on-primary: #ffffff;
+  --primary-container: #ffdbcf;
+  --on-primary-container: #3b0900;
+  --secondary: #2c6765;
+  --on-secondary: #ffffff;
+  --secondary-container: #bdeeea;
+  --on-secondary-container: #00201f;
+  --tertiary: #7a4e8f;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #f3daff;
+  --on-tertiary-container: #2f0a44;
+  --highlight: #fc9500;
+  --on-highlight: #2b1700;
+  --positive: #1b6d3b;
+  --positive-container: #c3efcf;
+  --on-positive-container: #00210c;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --inverse-surface: #362f2b;
+  --inverse-on-surface: #fbeee8;
+  --inverse-primary: #ffb59c;
+  --scrim: rgba(20, 12, 8, 0.4);
+  --focus: var(--on-surface);
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(31, 26, 22, 0.18), 0 1px 3px 1px rgba(31, 26, 22, 0.08);
+  --elevation-3: 0 4px 8px 3px rgba(31, 26, 22, 0.10), 0 1px 3px rgba(31, 26, 22, 0.20);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1a1210;
+  --surface-container-lowest: #140d0b;
+  --surface-container-low: #221815;
+  --surface-container: #271d19;
+  --surface-container-high: #322723;
+  --surface-container-highest: #3d312c;
+  --on-surface: #f0e1d9;
+  --on-surface-variant: #d8c3b8;
+  --outline: #a28e85;
+  --outline-variant: #54453e;
+  --primary: #ffb59c;
+  --on-primary: #5c1900;
+  --primary-container: #7c2a0e;
+  --on-primary-container: #ffdbcf;
+  --secondary: #97d1ce;
+  --on-secondary: #003735;
+  --secondary-container: #1d4e4c;
+  --on-secondary-container: #bdeeea;
+  --tertiary: #e3b6fb;
+  --on-tertiary: #46205a;
+  --tertiary-container: #5b3a6c;
+  --on-tertiary-container: #f3daff;
+  --highlight: #ffb84d;
+  --on-highlight: #2b1700;
+  --positive: #7fd9a3;
+  --positive-container: #0f4a28;
+  --on-positive-container: #c3efcf;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --inverse-surface: #f0e1d9;
+  --inverse-on-surface: #362f2b;
+  --inverse-primary: #a8330f;
+  --scrim: rgba(0, 0, 0, 0.56);
+  --focus: var(--on-surface);
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 1px 3px 1px rgba(0, 0, 0, 0.3);
+  --elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+:root {
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --shape-none: 0px;
+  --shape-xs: 4px;
+  --shape-sm: 8px;
+  --shape-md: 12px;
+  --shape-lg: 16px;
+  --shape-lg-increased: 20px;
+  --shape-xl: 28px;
+  --shape-xl-increased: 32px;
+  --shape-xxl: 48px;
+  --shape-full: 999px;
+
+  --touch-target: 48px;
+  --button-sm: 40px;
+  --button-md: 56px;
+  --nav-bar: 80px;
+  --nav-indicator-w: 56px;
+  --icon: 24px;
+  --avatar: 40px;
+  --fab: 56px;
+
+  --state-hover: 0.08;
+  --state-focus: 0.1;
+  --state-pressed: 0.12;
+  --state-disabled: 0.38;
+
+  --font-sans: "Google Sans Flex", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-mono: "Google Sans Code", "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-icons: "Material Symbols Rounded";
+
+  /* Motion: springs from M3E tokens (fallback cubic-bezier first) */
+  --motion-spatial-fast-duration: 360ms;
+  --motion-spatial-fast-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-spatial-fast: 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-spatial-default-duration: 430ms;
+  --motion-spatial-default-easing: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --motion-spatial-default: 430ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  --motion-spatial-slow-duration: 600ms;
+  --motion-spatial-slow-easing: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --motion-spatial-slow: 600ms cubic-bezier(0.34, 1.3, 0.64, 1);
+  --motion-effects-fast-duration: 150ms;
+  --motion-effects-fast-easing: cubic-bezier(0.2, 0, 0, 1);
+  --motion-effects-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-effects-default-duration: 230ms;
+  --motion-effects-default-easing: cubic-bezier(0.2, 0, 0, 1);
+  --motion-effects-default: 230ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-effects-slow-duration: 330ms;
+  --motion-effects-slow-easing: cubic-bezier(0.2, 0, 0, 1);
+  --motion-effects-slow: 330ms cubic-bezier(0.2, 0, 0, 1);
+  --stagger-tight: 30ms;
+  --stagger-list: 40ms;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --motion-spatial-fast-easing: linear(0, 0.029, 0.1041, 0.2089, 0.33, 0.4562, 0.5794, 0.6934, 0.7945, 0.8803, 0.9503, 1.0046, 1.0444, 1.0713, 1.0872, 1.0941, 1.094, 1.0887, 1.0799, 1.069, 1.0572, 1.0453, 1.034, 1.0238, 1.015, 1.0076, 1.0018, 0.9974, 0.9943, 0.9923, 0.9913, 0.991, 0.9913, 0.992, 0.993, 0.994, 0.9952, 0.9963, 0.9973, 0.9982, 1);
+    --motion-spatial-fast: 360ms var(--motion-spatial-fast-easing);
+    --motion-spatial-default-easing: linear(0, 0.02, 0.0713, 0.1429, 0.2265, 0.3152, 0.4044, 0.4905, 0.5712, 0.6449, 0.7108, 0.7688, 0.8189, 0.8614, 0.897, 0.9262, 0.9499, 0.9686, 0.9832, 0.9942, 1.0023, 1.0079, 1.0117, 1.0139, 1.015, 1.0151, 1.0147, 1.0138, 1.0127, 1.0114, 1.0101, 1.0087, 1.0074, 1.0062, 1.0051, 1.0042, 1.0033, 1.0026, 1.002, 1.0014, 1);
+    --motion-spatial-default: 430ms var(--motion-spatial-default-easing);
+    --motion-spatial-slow-easing: linear(0, 0.02, 0.0714, 0.1433, 0.2269, 0.3158, 0.4051, 0.4913, 0.572, 0.6457, 0.7116, 0.7696, 0.8196, 0.8621, 0.8976, 0.9267, 0.9503, 0.969, 0.9835, 0.9944, 1.0024, 1.0081, 1.0117, 1.0139, 1.015, 1.0151, 1.0147, 1.0138, 1.0127, 1.0114, 1.01, 1.0087, 1.0074, 1.0062, 1.0051, 1.0041, 1.0033, 1.0025, 1.0019, 1.0014, 1);
+    --motion-spatial-slow: 600ms var(--motion-spatial-slow-easing);
+    --motion-effects-fast-easing: linear(0, 0.0227, 0.0781, 0.1519, 0.2343, 0.3185, 0.4005, 0.4774, 0.5481, 0.6117, 0.6683, 0.718, 0.7612, 0.7986, 0.8307, 0.8581, 0.8814, 0.9011, 0.9177, 0.9317, 0.9434, 0.9531, 0.9613, 0.9681, 0.9737, 0.9783, 0.9822, 0.9854, 0.988, 0.9902, 0.992, 0.9934, 0.9946, 0.9956, 0.9964, 0.9971, 0.9976, 0.9981, 0.9984, 0.9987, 1);
+    --motion-effects-fast: 150ms var(--motion-effects-fast-easing);
+    --motion-effects-default-easing: linear(0, 0.0227, 0.0783, 0.1523, 0.2348, 0.3192, 0.4012, 0.4783, 0.549, 0.6126, 0.6691, 0.7188, 0.762, 0.7994, 0.8314, 0.8587, 0.882, 0.9016, 0.9182, 0.9321, 0.9437, 0.9534, 0.9615, 0.9683, 0.9739, 0.9785, 0.9823, 0.9855, 0.9881, 0.9903, 0.992, 0.9935, 0.9947, 0.9957, 0.9965, 0.9971, 0.9976, 0.9981, 0.9984, 0.9987, 1);
+    --motion-effects-default: 230ms var(--motion-effects-default-easing);
+    --motion-effects-slow-easing: linear(0, 0.0228, 0.0786, 0.1529, 0.2356, 0.3202, 0.4023, 0.4795, 0.5502, 0.6138, 0.6703, 0.7199, 0.7631, 0.8004, 0.8323, 0.8596, 0.8827, 0.9023, 0.9188, 0.9326, 0.9442, 0.9539, 0.9619, 0.9686, 0.9742, 0.9788, 0.9826, 0.9857, 0.9883, 0.9904, 0.9921, 0.9936, 0.9948, 0.9957, 0.9965, 0.9972, 0.9977, 0.9981, 0.9985, 0.9988, 1);
+    --motion-effects-slow: 330ms var(--motion-effects-slow-easing);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-spatial-fast-duration: 0ms;
+    --motion-spatial-fast: 0ms linear;
+    --motion-spatial-default-duration: 0ms;
+    --motion-spatial-default: 0ms linear;
+    --motion-spatial-slow-duration: 0ms;
+    --motion-spatial-slow: 0ms linear;
+  }
+}
+
+/* Type scale */
+.display-large { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 3.5625rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; font-variation-settings: "opsz" 72; }
+.display-medium { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8125rem); line-height: 1.14; font-weight: 600; letter-spacing: -0.015em; font-variation-settings: "opsz" 48; }
+.display-small { font-family: var(--font-display); font-size: clamp(1.75rem, 2.8vw, 2.25rem); line-height: 1.2; font-weight: 600; font-variation-settings: "opsz" 36; }
+.headline-large { font-family: var(--font-sans); font-size: clamp(1.625rem, 2.5vw, 2rem); line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; }
+.headline-medium { font-family: var(--font-sans); font-size: 1.75rem; line-height: 1.28; font-weight: 600; }
+.headline-small { font-family: var(--font-sans); font-size: 1.5rem; line-height: 1.32; font-weight: 600; }
+.title-large { font-family: var(--font-sans); font-size: 1.375rem; line-height: 1.28; font-weight: 600; }
+.title-large-emphasized { font-family: var(--font-sans); font-size: 1.375rem; line-height: 1.28; font-weight: 700; }
+.title-medium { font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; font-weight: 600; letter-spacing: 0.01em; }
+.title-small { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.43; font-weight: 600; letter-spacing: 0.01em; }
+.body-large { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; font-weight: 400; }
+.body-medium { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.5; font-weight: 400; letter-spacing: 0.01em; }
+.body-small { font-family: var(--font-sans); font-size: 0.75rem; line-height: 1.4; font-weight: 400; letter-spacing: 0.02em; }
+.label-large { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.43; font-weight: 600; letter-spacing: 0.01em; }
+.label-medium { font-family: var(--font-sans); font-size: 0.75rem; line-height: 1.33; font-weight: 600; letter-spacing: 0.04em; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.6875rem; line-height: 1.45; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+.data-medium { font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.43; font-weight: 500; font-variant-numeric: tabular-nums; }
+.data-small { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.35; font-weight: 500; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }

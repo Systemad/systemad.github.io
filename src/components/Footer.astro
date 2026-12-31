@@ -1,0 +1,106 @@
+---
+import { SITE } from '../lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="page-shell">
+    <div class="footer-card">
+      <div class="footer-brand">
+        <div class="title-medium">{SITE.name}</div>
+        <span class="data-small muted footer-copy">
+          © {year} {SITE.name} · Built with Astro & Material 3 Expressive
+        </span>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <div class="label-medium muted">Site</div>
+          <a href="/" class="body-medium footer-link">Home</a>
+          <a href="/blog" class="body-medium footer-link">Blog</a>
+          <a href="/projects" class="body-medium footer-link">Projects</a>
+        </div>
+
+        <div class="footer-col">
+          <div class="label-medium muted">Links</div>
+          <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="body-medium footer-link">
+            GitHub ↗
+          </a>
+          <a href={SITE.links.portfolio} target="_blank" rel="noopener noreferrer" class="body-medium footer-link">
+            Portfolio ↗
+          </a>
+          <a href={SITE.links.rss} class="body-medium footer-link">RSS feed</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    padding-top: var(--space-12);
+    padding-bottom: calc(var(--space-6) + var(--nav-bar));
+  }
+
+  @media (min-width: 640px) {
+    .site-footer {
+      padding-bottom: var(--space-8);
+    }
+  }
+
+  .footer-card {
+    display: grid;
+    gap: var(--space-8);
+    padding: var(--space-6);
+    border-radius: var(--shape-xl);
+    background: var(--surface-container-low);
+  }
+
+  @media (min-width: 768px) {
+    .footer-card {
+      grid-template-columns: 1.4fr 1fr;
+      padding: var(--space-8);
+    }
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 38ch;
+  }
+
+  .footer-brand p {
+    margin: 0;
+  }
+
+  .footer-copy {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    opacity: 0.75;
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .footer-link {
+    color: var(--on-surface-variant);
+    transition: color var(--motion-effects-fast);
+    width: fit-content;
+  }
+
+  .footer-link:hover {
+    color: var(--primary);
+  }
+</style>

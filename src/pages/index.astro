@@ -1,0 +1,466 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShapeAvatar from '../components/ShapeAvatar.astro';
+import { SITE } from '../lib/site';
+import { estimateReadingTime, formatIsoDate } from '../lib/format';
+import { resolveStackTags } from '../lib/tags';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const featuredPost = posts.find((p) => p.data.featured) ?? posts[0];
+const recentPosts = posts.slice(0, 5);
+
+const statusTone: Record<'active' | 'wip' | 'archived', string> = {
+  active: 't-positive',
+  wip: 't-primary',
+  archived: '',
+};
+---
+
+<BaseLayout>
+  <div class="page-shell bento-stack">
+    <!-- Row 1: Hero + Currently -->
+    <section class="bento-row hero-row">
+      <article class="m3-card hero-card m3-enter">
+        <div class="hero-copy">
+          <h1 class="hero-title">{SITE.heroHeading}</h1>
+          <p class="body-large muted hero-bio">{SITE.heroBio}</p>
+        </div>
+
+        <div class="hero-actions">
+          <a href="/blog" class="m3-btn v-filled m3-press">
+            <span>Read the blog</span>
+            <span class="m3-icon sm" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="/projects" class="m3-btn v-surface m3-press">
+            <span>Projects</span>
+          </a>
+        </div>
+      </article>
+
+      <aside class="m3-card now-card m3-enter" style="animation-delay: 50ms;">
+        <div class="card-top-row">
+          <h2 class="title-large card-heading">{SITE.now.heading}</h2>
+          <span class="live-dot" aria-hidden="true"></span>
+        </div>
+        <p class="body-medium muted now-copy">{SITE.now.description}</p>
+        <div class="chip-row">
+          {SITE.now.tags.map((tag) => <span class="m3-chip">{tag}</span>)}
+        </div>
+      </aside>
+    </section>
+
+    <!-- Row 2: Projects Showcase Brief -->
+    <section class="section-block m3-enter" style="animation-delay: 100ms;">
+      <div class="section-header">
+        <h2 class="headline-small section-title">Projects</h2>
+        <a href="/projects" class="m3-btn v-text m3-press">
+          <span>All projects</span>
+          <span class="m3-icon sm" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="bento-row two-col">
+        {
+          projects.map((project, idx) => {
+            const avatarTone = idx % 2 === 0 ? 'primary-container' : 'secondary-container';
+            return (
+              <article class="m3-card project-card">
+                <div class="project-head">
+                  <ShapeAvatar shape={project.data.shape} size={46} tone={avatarTone}>
+                    <span class="m3-icon sm" aria-hidden="true">deployed_code</span>
+                  </ShapeAvatar>
+                  <span class:list={['m3-badge', statusTone[project.data.status]]}>
+                    <span class="dot" aria-hidden="true"></span>
+                    {project.data.status}
+                  </span>
+                </div>
+
+                <div class="project-body">
+                  <h3 class="title-large card-heading">{project.data.title}</h3>
+                  <p class="body-medium muted project-summary">{project.data.summary}</p>
+                </div>
+
+                <div class="project-footer">
+                  <div class="chip-row">
+                    {resolveStackTags(project.data.stack).map((tech) =>
+                        tech.url ? (
+                          <a
+                            href={tech.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="m3-chip v-outlined m3-press stack-link"
+                          >
+                            <span>{tech.label}</span>
+                            <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
+                          </a>
+                        ) : (
+                          <span class="m3-chip v-outlined">{tech.label}</span>
+                        ),
+                      )}
+                  </div>
+                  <div class="project-actions">
+                    {project.data.repoUrl && (
+                      <a
+                        href={project.data.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="m3-btn v-surface m3-press project-link-btn"
+                      >
+                        <span>GitHub</span>
+                        <span class="m3-icon sm" aria-hidden="true">north_east</span>
+                      </a>
+                    )}
+                    {project.data.liveUrl && (
+                      <a
+                        href={project.data.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="m3-btn v-tonal m3-press project-link-btn"
+                      >
+                        <span>Live</span>
+                        <span class="m3-icon sm" aria-hidden="true">north_east</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <!-- Row 3: Featured Blog Post + Recent Posts (aligned 2-col) -->
+    <section class="bento-row two-col m3-enter" style="animation-delay: 140ms;">
+      {
+        featuredPost && (
+          <a href={`/blog/${featuredPost.id}`} class="m3-card is-interactive m3-press featured-post-card">
+            <div class="card-top-row">
+              <span class="label-medium muted">Featured post</span>
+              <span class="data-small muted">{estimateReadingTime(featuredPost.body)}</span>
+            </div>
+            <h2 class="headline-medium card-heading">{featuredPost.data.title}</h2>
+            <p class="body-medium muted featured-desc">{featuredPost.data.description}</p>
+            <div class="featured-meta">
+              <div class="chip-row">
+                {featuredPost.data.tags.slice(0, 3).map((tag) => (
+                  <span class="m3-chip">{tag}</span>
+                ))}
+              </div>
+              <span class="label-large read-more">
+                Read <span class="m3-icon sm" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+        )
+      }
+
+      <div class="m3-card recent-card">
+        <div class="card-top-row">
+          <h2 class="title-medium card-heading">Recent posts</h2>
+          <a href="/blog" class="label-medium muted view-link">View all →</a>
+        </div>
+
+        <div class="m3-group">
+          {
+            recentPosts.map((post) => (
+              <a href={`/blog/${post.id}`} class="m3-group-item m3-press">
+                <div class="recent-item-text">
+                  <span class="data-small muted">{formatIsoDate(post.data.pubDate)}</span>
+                  <span class="title-small">{post.data.title}</span>
+                </div>
+                <span class="m3-icon sm muted" aria-hidden="true">chevron_right</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 4: Links + Expressive Highlight CTA (aligned 2-col) -->
+    <section class="bento-row two-col m3-enter" style="animation-delay: 180ms;">
+      <div class="m3-card links-card">
+        <h2 class="title-large card-heading">Links</h2>
+        <div class="m3-group">
+          <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="m3-group-item m3-press">
+            <div>
+              <div class="title-small">GitHub</div>
+              <div class="body-small muted">github.com/Systemad</div>
+            </div>
+            <span class="m3-icon sm muted" aria-hidden="true">north_east</span>
+          </a>
+          <a href={SITE.links.portfolio} target="_blank" rel="noopener noreferrer" class="m3-group-item m3-press">
+            <div>
+              <div class="title-small">Portfolio</div>
+              <div class="body-small muted">danova.me</div>
+            </div>
+            <span class="m3-icon sm muted" aria-hidden="true">north_east</span>
+          </a>
+          <a href={SITE.links.rss} class="m3-group-item m3-press">
+            <div>
+              <div class="title-small">RSS Feed</div>
+              <div class="body-small muted">/rss.xml</div>
+            </div>
+            <span class="m3-icon sm muted" aria-hidden="true">rss_feed</span>
+          </a>
+        </div>
+      </div>
+
+      <a
+        href={SITE.links.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="m3-card v-highlight is-interactive m3-press highlight-cta"
+      >
+        <div class="cta-shape-bg" aria-hidden="true">
+          <ShapeAvatar shape="sunny" size={140} tone="primary" spin />
+        </div>
+        <h2 class="headline-large cta-heading">More on GitHub</h2>
+        <p class="body-medium cta-copy">
+          Repositories, experiments, and ongoing work.
+        </p>
+        <span class="label-large cta-link">
+          Visit GitHub <span class="m3-icon sm" aria-hidden="true">north_east</span>
+        </span>
+      </a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .bento-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .bento-row {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .hero-row,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 760px) {
+    .hero-row {
+      grid-template-columns: 1.45fr 1fr;
+    }
+    .two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .hero-card {
+    padding: var(--space-8);
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .hero-title {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--on-surface);
+  }
+
+  .hero-bio {
+    margin: 0;
+    max-width: 44ch;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .now-card {
+    padding: var(--space-8);
+    justify-content: space-between;
+  }
+
+  .card-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .live-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .card-heading {
+    margin: 0;
+  }
+
+  .now-copy {
+    margin: 0;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* Projects section */
+  .section-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-inline: var(--space-2);
+  }
+
+  .section-title {
+    margin: 0;
+  }
+
+  .project-card {
+    justify-content: space-between;
+    min-height: 210px;
+  }
+
+  .project-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .project-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .project-summary {
+    margin: 0;
+  }
+
+  .project-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .project-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .project-link-btn {
+    min-height: 36px;
+    padding: 0 var(--space-3);
+    font-size: 0.8125rem;
+  }
+
+  /* Writing row */
+  .featured-post-card {
+    justify-content: space-between;
+    padding: var(--space-6);
+  }
+
+  .featured-desc {
+    margin: 0;
+  }
+
+  .featured-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary);
+  }
+
+  .recent-card {
+    justify-content: flex-start;
+  }
+
+  .view-link:hover {
+    color: var(--primary);
+  }
+
+  .recent-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  /* Highlight CTA */
+  .highlight-cta {
+    padding: var(--space-8);
+    justify-content: space-between;
+    min-height: 240px;
+  }
+
+  .cta-shape-bg {
+    position: absolute;
+    top: -36px;
+    inset-inline-end: -36px;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
+  .cta-heading {
+    margin: 0;
+    max-width: 14ch;
+  }
+
+  .cta-copy {
+    margin: 0;
+    max-width: 32ch;
+    opacity: 0.86;
+  }
+
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--space-2);
+  }
+</style>

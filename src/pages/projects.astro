@@ -1,0 +1,201 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShapeAvatar from '../components/ShapeAvatar.astro';
+import { resolveStackTags } from '../lib/tags';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const renderedProjects = await Promise.all(
+  projects.map(async (project) => {
+    const { Content } = await render(project);
+    const hasBody = Boolean(project.body && project.body.trim().length > 0);
+    return { project, Content, hasBody };
+  }),
+);
+
+const statusTone: Record<'active' | 'wip' | 'archived', string> = {
+  active: 't-positive',
+  wip: 't-primary',
+  archived: '',
+};
+---
+
+<BaseLayout title="Projects" description="Projects and experiments I am working on.">
+  <div class="page-shell projects-page">
+    <header class="page-intro m3-enter">
+      <h1 class="headline-large page-title">Projects</h1>
+      <p class="body-medium muted page-subtitle">
+        Things I am building or maintaining.
+      </p>
+    </header>
+
+    <section class="projects-list m3-enter" style="animation-delay: 60ms;">
+      {
+        renderedProjects.map(({ project, Content, hasBody }, idx) => {
+          const avatarTone = idx % 2 === 0 ? 'primary-container' : 'secondary-container';
+          const stackTags = resolveStackTags(project.data.stack);
+          return (
+            <article class="m3-card project-detail-card">
+              <div class="project-top">
+                <div class="project-identity">
+                  <ShapeAvatar shape={project.data.shape} size={52} tone={avatarTone}>
+                    <span class="m3-icon" aria-hidden="true">deployed_code</span>
+                  </ShapeAvatar>
+                  <h2 class="headline-small project-title">{project.data.title}</h2>
+                </div>
+                <span class:list={['m3-badge', statusTone[project.data.status]]}>
+                  <span class="dot" aria-hidden="true"></span>
+                  {project.data.status}
+                </span>
+              </div>
+
+              <div class="project-prose body-large muted">
+                {hasBody ? <Content /> : <p>{project.data.summary}</p>}
+              </div>
+
+              <div class="project-bottom">
+                <div class="chip-row">
+                  {stackTags.map((tech) =>
+                    tech.url ? (
+                      <a
+                        href={tech.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="m3-chip v-outlined m3-press stack-link"
+                      >
+                        <span>{tech.label}</span>
+                        <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
+                      </a>
+                    ) : (
+                      <span class="m3-chip v-outlined">{tech.label}</span>
+                    ),
+                  )}
+                </div>
+
+                <div class="project-links">
+                  {project.data.repoUrl && (
+                    <a
+                      href={project.data.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="m3-btn v-surface m3-press"
+                    >
+                      <span>Source</span>
+                      <span class="m3-icon sm" aria-hidden="true">north_east</span>
+                    </a>
+                  )}
+                  {project.data.liveUrl && (
+                    <a
+                      href={project.data.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="m3-btn v-filled m3-press"
+                    >
+                      <span>Visit</span>
+                      <span class="m3-icon sm" aria-hidden="true">north_east</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .projects-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .page-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+  }
+
+  .page-title,
+  .page-subtitle {
+    margin: 0;
+  }
+
+  .page-subtitle code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 2px 6px;
+    border-radius: var(--shape-sm);
+    background: var(--surface-container-high);
+    color: var(--on-surface);
+  }
+
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .project-detail-card {
+    padding: var(--space-8);
+    gap: var(--space-5);
+  }
+
+  .project-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .project-identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .project-title,
+  .project-summary {
+    margin: 0;
+  }
+
+  .project-prose :global(p) {
+    margin: 0;
+  }
+
+  .project-prose :global(a) {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .project-prose :global(a:hover) {
+    opacity: 0.85;
+  }
+
+  .project-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+</style>

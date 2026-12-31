@@ -1,0 +1,600 @@
+/*
+ * Material 3 Expressive Components & Layout Primitives
+ * Containment via surface tones, pill pressables with spring corner morph,
+ * no dividers, no drop shadows on cards, accessible touch targets.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--surface);
+  color: var(--on-surface);
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--motion-effects-default), color var(--motion-effects-default);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Material Symbols Rounded */
+.m3-icon {
+  font-family: var(--font-icons), sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: "liga";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  flex: none;
+  user-select: none;
+}
+
+.m3-icon.is-filled {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.m3-icon.sm {
+  font-size: 18px;
+}
+
+/* Shared M3E interactive surface: state layer + spring corner morph on press */
+.m3-press {
+  position: relative;
+  isolation: isolate;
+  cursor: pointer;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-radius var(--motion-spatial-fast),
+    background-color var(--motion-effects-fast),
+    color var(--motion-effects-fast),
+    transform var(--motion-spatial-fast);
+}
+
+.m3-press::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity var(--motion-effects-fast);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.m3-press:hover::before {
+  opacity: var(--state-hover);
+}
+
+.m3-press:active::before {
+  opacity: var(--state-pressed);
+}
+
+.m3-press:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+.m3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-6);
+  border-radius: var(--shape-full);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.m3-btn:active {
+  border-radius: var(--shape-md);
+}
+
+.m3-btn.v-filled {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.m3-btn.v-tonal {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.m3-btn.v-surface {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.m3-btn.v-outlined {
+  background: transparent;
+  color: var(--on-surface);
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+
+.m3-btn.v-text {
+  background: transparent;
+  color: var(--primary);
+  padding: 0 var(--space-4);
+}
+
+.m3-btn.v-ink {
+  background: var(--on-surface);
+  color: var(--surface);
+}
+
+/* Icon Button */
+.m3-iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--shape-full);
+  background: transparent;
+  color: var(--on-surface-variant);
+  padding: 0;
+}
+
+.m3-iconbtn.v-tonal {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.m3-iconbtn:active {
+  border-radius: var(--shape-md);
+}
+
+/* Chips */
+.m3-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--shape-full);
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.m3-chip.v-outlined {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--outline-variant);
+}
+
+.m3-chip.is-selected {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  box-shadow: none;
+}
+
+.m3-chip:active {
+  border-radius: var(--shape-sm);
+}
+
+.m3-chip.stack-link {
+  color: var(--on-surface);
+  box-shadow: inset 0 0 0 1px var(--outline);
+}
+
+.m3-chip.stack-link:hover {
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.m3-chip .chip-arrow {
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+/* Badges */
+.m3-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--shape-full);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--surface-container-highest);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+.m3-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.m3-badge.t-primary {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.m3-badge.t-secondary {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.m3-badge.t-positive {
+  background: var(--positive-container);
+  color: var(--on-positive-container);
+}
+
+.m3-badge.t-tertiary {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+
+/* Cards: shape-xl, tonal containment, no shadows or dividers */
+.m3-card {
+  position: relative;
+  border-radius: var(--shape-xl);
+  padding: var(--space-6);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow: hidden;
+  transition:
+    border-radius var(--motion-spatial-fast),
+    background-color var(--motion-effects-default),
+    transform var(--motion-spatial-fast);
+}
+
+.m3-card.v-container {
+  background: var(--surface-container);
+}
+
+.m3-card.v-high {
+  background: var(--surface-container-high);
+}
+
+.m3-card.v-primary {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.m3-card.v-secondary {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+.m3-card.v-highlight {
+  background: var(--highlight);
+  color: var(--on-highlight);
+}
+
+.m3-card.is-interactive {
+  cursor: pointer;
+}
+
+.m3-card.is-interactive:not(.v-highlight):not(.v-primary):not(.v-secondary):hover {
+  background: var(--surface-container);
+}
+
+.m3-card.v-highlight.is-interactive:hover {
+  background: var(--highlight);
+  transform: translateY(-1px);
+}
+
+.m3-card.is-interactive:active {
+  border-radius: var(--shape-lg-increased);
+}
+
+/* Grouped list (segmented rows: 2px gap, big outer corners, small inner corners) */
+.m3-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+
+.m3-group-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 60px;
+  padding: var(--space-3) var(--space-5);
+  background: var(--surface-container);
+  border-radius: var(--shape-xs);
+  color: var(--on-surface);
+  transition:
+    border-radius var(--motion-spatial-fast),
+    background-color var(--motion-effects-fast);
+}
+
+.m3-group-item:first-child {
+  border-top-left-radius: var(--shape-lg-increased);
+  border-top-right-radius: var(--shape-lg-increased);
+}
+
+.m3-group-item:last-child {
+  border-bottom-left-radius: var(--shape-lg-increased);
+  border-bottom-right-radius: var(--shape-lg-increased);
+}
+
+.m3-group-item:hover {
+  background: var(--surface-container-high);
+}
+
+.m3-group-item:active {
+  border-radius: var(--shape-md);
+}
+
+/* Search pill */
+.m3-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 56px;
+  padding: 0 var(--space-5);
+  border-radius: var(--shape-full);
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  transition: box-shadow var(--motion-effects-fast), background-color var(--motion-effects-fast);
+}
+
+.m3-search:focus-within {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.m3-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--on-surface);
+  outline: none;
+}
+
+.m3-search input::placeholder {
+  color: var(--on-surface-variant);
+}
+
+/* Page container */
+.page-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (min-width: 600px) {
+  .page-shell {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* Emphasis italic accent (M3E display emphasis) */
+.accent-italic {
+  font-style: italic;
+  color: var(--primary);
+}
+
+/* Subtle muted text */
+.muted {
+  color: var(--on-surface-variant);
+}
+
+/* Prose styling for Markdown blog posts */
+.m3-prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--on-surface);
+}
+
+.m3-prose > * + * {
+  margin-top: 1.25em;
+}
+
+.m3-prose h2,
+.m3-prose h3,
+.m3-prose h4 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--on-surface);
+  margin-top: 2.2em;
+  margin-bottom: 0.6em;
+  line-height: 1.25;
+}
+
+.m3-prose h2 {
+  font-size: 1.625rem;
+}
+
+.m3-prose h3 {
+  font-size: 1.3125rem;
+}
+
+.m3-prose h4 {
+  font-size: 1.0625rem;
+}
+
+.m3-prose p {
+  margin-block: 0;
+  color: var(--on-surface);
+}
+
+.m3-prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.m3-prose a:hover {
+  opacity: 0.85;
+}
+
+.m3-prose blockquote {
+  margin-inline: 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--shape-lg-increased);
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.0625rem;
+}
+
+.m3-prose ul,
+.m3-prose ol {
+  padding-inline-start: 1.5rem;
+}
+
+.m3-prose li + li {
+  margin-top: 0.4rem;
+}
+
+.m3-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 2px 7px;
+  border-radius: var(--shape-sm);
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.m3-prose pre {
+  padding: var(--space-5);
+  border-radius: var(--shape-lg-increased);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  background: var(--surface-container-lowest) !important;
+}
+
+.m3-prose table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 2px;
+  font-size: 0.9375rem;
+}
+
+.m3-prose th,
+.m3-prose td {
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  background: var(--surface-container-low);
+}
+
+.m3-prose th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  background: var(--surface-container-high);
+}
+
+.m3-prose thead tr th:first-child {
+  border-top-left-radius: var(--shape-md);
+}
+.m3-prose thead tr th:last-child {
+  border-top-right-radius: var(--shape-md);
+}
+.m3-prose tbody tr:last-child td:first-child {
+  border-bottom-left-radius: var(--shape-md);
+}
+.m3-prose tbody tr:last-child td:last-child {
+  border-bottom-right-radius: var(--shape-md);
+}
+
+.m3-prose hr {
+  border: 0;
+  height: 2px;
+  background: var(--surface-container-high);
+  border-radius: var(--shape-full);
+  margin-block: var(--space-8);
+}
+
+/* Shiki dual theme support */
+[data-theme="dark"] .astro-code,
+[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+}
+
+[data-theme="light"] .astro-code,
+[data-theme="light"] .astro-code span {
+  color: var(--shiki-light) !important;
+  background-color: transparent !important;
+}
+
+/* Subtle entrance animation (respects reduced motion) */
+@keyframes m3-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.m3-enter {
+  animation: m3-enter var(--motion-spatial-default) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-enter {
+    animation: none;
+  }
+}

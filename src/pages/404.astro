@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShapeAvatar from '../components/ShapeAvatar.astro';
+---
+
+<BaseLayout title="Page not found">
+  <div class="page-shell not-found-wrap">
+    <div class="m3-card not-found-card m3-enter">
+      <ShapeAvatar shape="clover4" size={72} tone="primary-container">
+        <span class="title-large">404</span>
+      </ShapeAvatar>
+      <h1 class="display-small">Page not found</h1>
+      <p class="body-large muted">
+        The page you requested does not exist or has moved.
+      </p>
+      <a href="/" class="m3-btn v-filled m3-press">
+        <span class="m3-icon sm" aria-hidden="true">home</span>
+        <span>Back home</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found-wrap {
+    padding-block: var(--space-12);
+    max-width: 560px;
+  }
+
+  .not-found-card {
+    align-items: center;
+    text-align: center;
+    padding: var(--space-12) var(--space-6);
+  }
+
+  .not-found-card h1,
+  .not-found-card p {
+    margin: 0;
+  }
+</style>
