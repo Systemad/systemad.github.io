@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://systemad.github.io',
+  site: 'https://danova.se',
   integrations: [sitemap()],
   markdown: {
     shikiConfig: {

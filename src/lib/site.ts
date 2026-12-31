@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Danova',
   title: "Danova's blog",
   description: 'Notes, guides, and projects about everything, mostly .NET.',
-  url: 'https://systemad.github.io',
+  url: 'https://danova.se',
   heroHeading: 'Danova.',
   heroBio: 'Notes, guides, and projects about everything, mostly .NET.',
   now: {
@@ -12,7 +12,6 @@ export const SITE = {
   },
   links: {
     github: 'https://github.com/Systemad',
-    portfolio: 'https://www.danova.me/',
     rss: '/rss.xml',
   },
 } as const;
