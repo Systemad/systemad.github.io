@@ -11,7 +11,8 @@ export type IconName =
   | 'chevron_right'
   | 'rss_feed'
   | 'search'
-  | 'search_off';
+  | 'search_off'
+  | 'github';
 
 interface Props {
   name: IconName;
@@ -21,7 +22,7 @@ interface Props {
 
 const { name, size = 18, class: className = '' } = Astro.props;
 
-const paths: Record<IconName, string> = {
+const strokePaths: Record<Exclude<IconName, 'github'>, string> = {
   home: 'M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5.5H5.5A1.5 1.5 0 0 1 4 19v-8.5Z',
   article: 'M6 3.5h12A1.5 1.5 0 0 1 19.5 5v14a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5Zm2.5 5h7M8.5 12h7M8.5 15.5h4.5',
   deployed_code: 'M12 3L4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Zm0 0v9m0 0l7.5-4.8M12 12L4.5 7.2',
@@ -35,22 +36,40 @@ const paths: Record<IconName, string> = {
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm9 2-4.35-4.35',
   search_off: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm9 2-4.35-4.35M8.5 8.5l5 5m0-5-5 5',
 };
+
+const githubPath =
+  'M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z';
 ---
 
-<svg
-  width={size}
-  height={size}
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  class:list={['svg-icon', className]}
-  aria-hidden="true"
->
-  <path d={paths[name]} />
-</svg>
+{
+  name === 'github' ? (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      class:list={['svg-icon', className]}
+      aria-hidden="true"
+    >
+      <path d={githubPath} />
+    </svg>
+  ) : (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class:list={['svg-icon', className]}
+      aria-hidden="true"
+    >
+      <path d={strokePaths[name]} />
+    </svg>
+  )
+}
 
 <style>
   .svg-icon {

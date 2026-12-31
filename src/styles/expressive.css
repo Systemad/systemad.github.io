@@ -10,6 +10,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   background-color: var(--surface);
   color: var(--on-surface);
@@ -17,6 +21,9 @@ html {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--outline-variant) var(--surface);
+  scrollbar-width: thin;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -249,6 +256,10 @@ img {
 
 .m3-chip.is-compact.stack-link {
   padding-inline: 10px 8px;
+}
+
+.m3-chip.is-compact.stack-link.has-lead-icon {
+  padding-inline: 8px 10px;
 }
 
 .m3-chip:active {

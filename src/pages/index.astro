@@ -114,21 +114,27 @@ const recentPosts = posts.slice(0, 5);
                     const hiddenTags = allTags.slice(3);
                     return (
                       <div class="chip-row project-tags">
-                        {visibleTags.map((tech) =>
-                          tech.url ? (
+                        {visibleTags.map((tech) => {
+                          if (!tech.url) {
+                            return <span class="m3-chip is-compact v-outlined"><span>{tech.label}</span></span>;
+                          }
+                          const isGithub = tech.url.includes('github.com');
+                          return (
                             <a
                               href={tech.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              class="m3-chip is-compact v-outlined m3-press stack-link"
+                              class:list={[
+                                'm3-chip is-compact v-outlined m3-press stack-link',
+                                isGithub && 'has-lead-icon',
+                              ]}
                             >
+                              {isGithub && <Icon name="github" size={13} class="chip-arrow" />}
                               <span>{tech.label}</span>
-                              <Icon name="north_east" size={13} class="chip-arrow" />
+                              {!isGithub && <Icon name="north_east" size={13} class="chip-arrow" />}
                             </a>
-                          ) : (
-                            <span class="m3-chip is-compact v-outlined"><span>{tech.label}</span></span>
-                          ),
-                        )}
+                          );
+                        })}
                         {hiddenTags.length > 0 && (
                           <details class="tag-overflow">
                             <summary
@@ -138,22 +144,28 @@ const recentPosts = posts.slice(0, 5);
                               <span>+{hiddenTags.length}</span>
                             </summary>
                             <div class="tag-popover" role="menu">
-                              {hiddenTags.map((tech) =>
-                                tech.url ? (
+                              {hiddenTags.map((tech) => {
+                                if (!tech.url) {
+                                  return <span class="m3-chip is-compact v-outlined"><span>{tech.label}</span></span>;
+                                }
+                                const isGithub = tech.url.includes('github.com');
+                                return (
                                   <a
                                     href={tech.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     role="menuitem"
-                                    class="tag-popover-item m3-press"
+                                    class:list={[
+                                      'm3-chip is-compact v-outlined m3-press stack-link',
+                                      isGithub && 'has-lead-icon',
+                                    ]}
                                   >
+                                    {isGithub && <Icon name="github" size={13} class="chip-arrow" />}
                                     <span>{tech.label}</span>
-                                    <Icon name="north_east" size={13} class="chip-arrow" />
+                                    {!isGithub && <Icon name="north_east" size={13} class="chip-arrow" />}
                                   </a>
-                                ) : (
-                                  <span class="tag-popover-item is-static">{tech.label}</span>
-                                ),
-                              )}
+                                );
+                              })}
                             </div>
                           </details>
                         )}
@@ -491,15 +503,16 @@ const recentPosts = posts.slice(0, 5);
     bottom: calc(100% + 8px);
     inset-inline-end: 0;
     z-index: 30;
-    min-width: 176px;
+    width: max-content;
     max-width: calc(100vw - 48px);
-    padding: 6px;
+    padding: 8px;
     border-radius: var(--shape-lg);
     background: var(--surface-container-high);
     box-shadow: var(--elevation-3);
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
   }
 
   @media (min-width: 640px) {
@@ -507,24 +520,6 @@ const recentPosts = posts.slice(0, 5);
       inset-inline-end: auto;
       inset-inline-start: 0;
     }
-  }
-
-  .tag-popover-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-    padding: 8px 12px;
-    border-radius: var(--shape-md);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: var(--on-surface);
-    white-space: nowrap;
-  }
-
-  .tag-popover-item.is-static {
-    color: var(--on-surface-variant);
-    cursor: default;
   }
 
   /* Writing row */
