@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import { estimateReadingTime, formatDate } from '../../lib/format';
 
 export async function getStaticPaths() {
@@ -27,7 +28,7 @@ const readingTime = estimateReadingTime(post.body);
   <article class="page-shell article-shell">
     <div class="back-row m3-enter">
       <a href="/blog" class="m3-btn v-surface m3-press">
-        <span class="m3-icon sm" aria-hidden="true">arrow_back</span>
+        <Icon name="arrow_back" size={18} />
         <span>Back to blog</span>
       </a>
     </div>

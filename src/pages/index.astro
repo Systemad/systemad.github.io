@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ShapeAvatar from '../components/ShapeAvatar.astro';
+import Icon from '../components/Icon.astro';
 import { SITE } from '../lib/site';
 import { estimateReadingTime, formatIsoDate } from '../lib/format';
 import { resolveStackTags } from '../lib/tags';
@@ -31,7 +32,7 @@ const recentPosts = posts.slice(0, 5);
         <div class="hero-actions">
           <a href="/blog" class="m3-btn v-filled m3-press">
             <span>Read the blog</span>
-            <span class="m3-icon sm" aria-hidden="true">arrow_forward</span>
+            <Icon name="arrow_forward" size={18} />
           </a>
           <a href="/projects" class="m3-btn v-surface m3-press">
             <span>Projects</span>
@@ -57,7 +58,7 @@ const recentPosts = posts.slice(0, 5);
         <h2 class="headline-small section-title">Projects</h2>
         <a href="/projects" class="m3-btn v-text m3-press">
           <span>All projects</span>
-          <span class="m3-icon sm" aria-hidden="true">arrow_forward</span>
+          <Icon name="arrow_forward" size={18} />
         </a>
       </div>
 
@@ -69,7 +70,7 @@ const recentPosts = posts.slice(0, 5);
               <article class="m3-card project-card">
                 <div class="project-head">
                   <ShapeAvatar shape={project.data.shape} size={44} tone={avatarTone}>
-                    <span class="m3-icon sm" aria-hidden="true">deployed_code</span>
+                    <Icon name="deployed_code" size={18} />
                   </ShapeAvatar>
                   <div class="project-actions">
                     {project.data.repoUrl && (
@@ -95,7 +96,7 @@ const recentPosts = posts.slice(0, 5);
                       >
                         <span class="live-status-dot" aria-hidden="true"></span>
                         <span>Live</span>
-                        <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
+                        <Icon name="north_east" size={14} class="chip-arrow" />
                       </a>
                     )}
                   </div>
@@ -122,10 +123,10 @@ const recentPosts = posts.slice(0, 5);
                               class="m3-chip is-compact v-outlined m3-press stack-link"
                             >
                               <span>{tech.label}</span>
-                              <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
+                              <Icon name="north_east" size={13} class="chip-arrow" />
                             </a>
                           ) : (
-                            <span class="m3-chip is-compact v-outlined">{tech.label}</span>
+                            <span class="m3-chip is-compact v-outlined"><span>{tech.label}</span></span>
                           ),
                         )}
                         {hiddenTags.length > 0 && (
@@ -134,7 +135,7 @@ const recentPosts = posts.slice(0, 5);
                               class="m3-chip is-compact m3-press tag-more-btn"
                               aria-label={`Show ${hiddenTags.length} more tags`}
                             >
-                              +{hiddenTags.length}
+                              <span>+{hiddenTags.length}</span>
                             </summary>
                             <div class="tag-popover" role="menu">
                               {hiddenTags.map((tech) =>
@@ -147,7 +148,7 @@ const recentPosts = posts.slice(0, 5);
                                     class="tag-popover-item m3-press"
                                   >
                                     <span>{tech.label}</span>
-                                    <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
+                                    <Icon name="north_east" size={13} class="chip-arrow" />
                                   </a>
                                 ) : (
                                   <span class="tag-popover-item is-static">{tech.label}</span>
@@ -185,7 +186,7 @@ const recentPosts = posts.slice(0, 5);
                 ))}
               </div>
               <span class="label-large read-more">
-                Read <span class="m3-icon sm" aria-hidden="true">arrow_forward</span>
+                Read <Icon name="arrow_forward" size={16} />
               </span>
             </div>
           </a>
@@ -206,7 +207,7 @@ const recentPosts = posts.slice(0, 5);
                   <span class="data-small muted">{formatIsoDate(post.data.pubDate)}</span>
                   <span class="title-small">{post.data.title}</span>
                 </div>
-                <span class="m3-icon sm muted" aria-hidden="true">chevron_right</span>
+                <Icon name="chevron_right" size={18} class="muted" />
               </a>
             ))
           }
@@ -224,14 +225,14 @@ const recentPosts = posts.slice(0, 5);
               <div class="title-small">GitHub</div>
               <div class="body-small muted">github.com/Systemad</div>
             </div>
-            <span class="m3-icon sm muted" aria-hidden="true">north_east</span>
+            <Icon name="north_east" size={18} class="muted" />
           </a>
           <a href={SITE.links.rss} class="m3-group-item m3-press">
             <div>
               <div class="title-small">RSS Feed</div>
               <div class="body-small muted">/rss.xml</div>
             </div>
-            <span class="m3-icon sm muted" aria-hidden="true">rss_feed</span>
+            <Icon name="rss_feed" size={18} class="muted" />
           </a>
         </div>
       </div>
@@ -250,7 +251,7 @@ const recentPosts = posts.slice(0, 5);
           Repositories, experiments, and ongoing work.
         </p>
         <span class="label-large cta-link">
-          Visit GitHub <span class="m3-icon sm" aria-hidden="true">north_east</span>
+          Visit GitHub <Icon name="north_east" size={16} />
         </span>
       </a>
     </section>

@@ -1,0 +1,60 @@
+---
+export type IconName =
+  | 'home'
+  | 'article'
+  | 'deployed_code'
+  | 'light_mode'
+  | 'dark_mode'
+  | 'arrow_forward'
+  | 'arrow_back'
+  | 'north_east'
+  | 'chevron_right'
+  | 'rss_feed'
+  | 'search'
+  | 'search_off';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 18, class: className = '' } = Astro.props;
+
+const paths: Record<IconName, string> = {
+  home: 'M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5.5H5.5A1.5 1.5 0 0 1 4 19v-8.5Z',
+  article: 'M6 3.5h12A1.5 1.5 0 0 1 19.5 5v14a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5Zm2.5 5h7M8.5 12h7M8.5 15.5h4.5',
+  deployed_code: 'M12 3L4.5 7.2v9.6L12 21l7.5-4.2V7.2L12 3Zm0 0v9m0 0l7.5-4.8M12 12L4.5 7.2',
+  light_mode: 'M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5ZM12 3v2m0 14v2m9-9h-2M5 12H3m15.36-6.36-1.41 1.41M7.05 16.95l-1.41 1.41m12.72 0-1.41-1.41M7.05 7.05 5.64 5.64',
+  dark_mode: 'M20.2 14.4A8.2 8.2 0 0 1 9.6 3.8a8.2 8.2 0 1 0 10.6 10.6Z',
+  arrow_forward: 'M5 12h14m-5.5-5.5L19 12l-5.5 5.5',
+  arrow_back: 'M19 12H5m5.5-5.5L5 12l5.5 5.5',
+  north_east: 'M7 17L17 7m0 0H9m8 0v8',
+  chevron_right: 'M9.5 6.5L15 12l-5.5 5.5',
+  rss_feed: 'M6 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM5 11.5a7.5 7.5 0 0 1 7.5 7.5M5 6a13 13 0 0 1 13 13',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm9 2-4.35-4.35',
+  search_off: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm9 2-4.35-4.35M8.5 8.5l5 5m0-5-5 5',
+};
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class:list={['svg-icon', className]}
+  aria-hidden="true"
+>
+  <path d={paths[name]} />
+</svg>
+
+<style>
+  .svg-icon {
+    display: block;
+    flex: none;
+  }
+</style>

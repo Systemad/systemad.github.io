@@ -28,7 +28,7 @@ const currentPath = Astro.url.pathname;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Google+Sans+Code:wght@400;500&family=Google+Sans+Flex:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Google+Sans+Flex:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     />
     <script is:inline>
       (() => {
@@ -46,11 +46,59 @@ const currentPath = Astro.url.pathname;
     <Footer />
     <script is:inline>
       const btn = document.getElementById('theme-toggle');
-      btn?.addEventListener('click', () => {
+      let isTransitioning = false;
+
+      btn?.addEventListener('click', async () => {
+        if (isTransitioning) return;
         const root = document.documentElement;
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        localStorage.setItem('m3-theme', next);
+        const apply = () => {
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('m3-theme', next);
+        };
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!document.startViewTransition || reducedMotion) {
+          apply();
+          return;
+        }
+
+        const rect = btn.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const xPct = (x / window.innerWidth) * 100;
+        const yPct = (y / window.innerHeight) * 100;
+        const maxDist = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y),
+        );
+        const endVmax = (maxDist / Math.max(window.innerWidth, window.innerHeight)) * 100 + 2;
+
+        isTransitioning = true;
+        root.classList.add('theme-transitioning');
+        const transition = document.startViewTransition(apply);
+        try {
+          await transition.ready;
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0vmax at ${xPct}% ${yPct}%)`,
+                `circle(${endVmax}vmax at ${xPct}% ${yPct}%)`,
+              ],
+            },
+            {
+              duration: 360,
+              easing: 'cubic-bezier(0.42, 0, 0.58, 1)',
+              pseudoElement: '::view-transition-new(root)',
+            },
+          );
+          await transition.finished;
+        } catch {
+          // Fallback already applied
+        } finally {
+          root.classList.remove('theme-transitioning');
+          isTransitioning = false;
+        }
       });
     </script>
   </body>

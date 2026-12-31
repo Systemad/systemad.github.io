@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
 import { estimateReadingTime, formatDate } from '../../lib/format';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
@@ -21,7 +22,7 @@ const allTags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sor
 
     <section class="controls-bar m3-enter" style="animation-delay: 50ms;" aria-label="Filter posts">
       <label class="m3-search">
-        <span class="m3-icon" aria-hidden="true">search</span>
+        <Icon name="search" size={20} />
         <input
           id="blog-search"
           type="search"
@@ -69,7 +70,7 @@ const allTags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sor
                 ))}
               </div>
               <span class="label-large read-cue">
-                Read <span class="m3-icon sm" aria-hidden="true">arrow_forward</span>
+                Read <Icon name="arrow_forward" size={16} />
               </span>
             </div>
           </a>
@@ -78,7 +79,7 @@ const allTags = Array.from(new Set(posts.flatMap((post) => post.data.tags))).sor
     </section>
 
     <div id="empty-state" class="m3-card empty-state" hidden>
-      <span class="m3-icon muted" aria-hidden="true">search_off</span>
+      <Icon name="search_off" size={28} class="muted" />
       <h2 class="title-large">No matching posts</h2>
       <p class="body-medium muted">Try a different search term or clear the tag filter.</p>
     </div>

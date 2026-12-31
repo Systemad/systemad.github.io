@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ShapeAvatar from '../components/ShapeAvatar.astro';
+import Icon from '../components/Icon.astro';
 import { resolveStackTags } from '../lib/tags';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -40,7 +41,7 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
               <div class="project-top">
                 <div class="project-identity">
                   <ShapeAvatar shape={project.data.shape} size={52} tone={avatarTone}>
-                    <span class="m3-icon" aria-hidden="true">deployed_code</span>
+                    <Icon name="deployed_code" size={22} />
                   </ShapeAvatar>
                   <h2 class="headline-small project-title">{project.data.title}</h2>
                 </div>
@@ -65,10 +66,10 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
                         class="m3-chip v-outlined m3-press stack-link"
                       >
                         <span>{tech.label}</span>
-                        <span class="m3-icon chip-arrow" aria-hidden="true">north_east</span>
+                        <Icon name="north_east" size={13} class="chip-arrow" />
                       </a>
                     ) : (
-                      <span class="m3-chip v-outlined">{tech.label}</span>
+                      <span class="m3-chip v-outlined"><span>{tech.label}</span></span>
                     ),
                   )}
                 </div>
@@ -82,7 +83,7 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
                       class="m3-btn v-surface m3-press"
                     >
                       <span>Source</span>
-                      <span class="m3-icon sm" aria-hidden="true">north_east</span>
+                      <Icon name="north_east" size={16} />
                     </a>
                   )}
                   {project.data.liveUrl && (
@@ -93,7 +94,7 @@ const statusTone: Record<'active' | 'wip' | 'archived', string> = {
                       class="m3-btn v-filled m3-press"
                     >
                       <span>Visit</span>
-                      <span class="m3-icon sm" aria-hidden="true">north_east</span>
+                      <Icon name="north_east" size={16} />
                     </a>
                   )}
                 </div>

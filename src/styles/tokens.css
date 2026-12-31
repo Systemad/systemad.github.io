@@ -129,7 +129,7 @@
 
   --font-sans: "Google Sans Flex", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
-  --font-mono: "Google Sans Code", "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --font-icons: "Material Symbols Rounded";
 
   /* Motion: springs from M3E tokens (fallback cubic-bezier first) */
