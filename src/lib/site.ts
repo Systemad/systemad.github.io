@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'Danova',
-  title: "Danova's blog",
+  title: 'Danova',
   description: 'Notes, guides, and projects about everything, mostly .NET.',
   url: 'https://danova.se',
   heroHeading: 'Danova.',
